@@ -56,9 +56,9 @@ void testKernel(
 int main() {
     /// Matrix Dimension.
     /// Which means: A (M, K) @ B (K, N) * alpha + beta * C (M, N);
-    int M = 4096;
-    int N = 4096;
-    int K = 4096;
+    int M = 20480;
+    int N = 2048;
+    int K = 8192;
     bool check_result_flag = false;
 
     /// Get the device properties.

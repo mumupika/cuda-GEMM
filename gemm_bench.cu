@@ -78,39 +78,38 @@ void call_bench(
 }
 
 int main() {
-    int M = 512, N = 512, K = 512;
+    int M = 20480, N = 2048, K = 8192;
     bool check_result_flag = false;
-    for (int i = 0; i < 5; i++) {
-        /// host data.
-        float *hA;
-        float *hB;
-        float *hC;
+    /// host data.
+    float *hA;
+    float *hB;
+    float *hC;
 
-        /// malloc hA, hB, hC.
-        hA = static_cast<float *>(std::malloc(sizeof(float) * M * K));
-        hB = static_cast<float *>(std::malloc(sizeof(float) * K * N));
-        hC = static_cast<float *>(std::malloc(sizeof(float) * M * N));
+    /// malloc hA, hB, hC.
+    hA = static_cast<float *>(std::malloc(sizeof(float) * M * K));
+    hB = static_cast<float *>(std::malloc(sizeof(float) * K * N));
+    hC = static_cast<float *>(std::malloc(sizeof(float) * M * N));
 
-        /// Bias.
-        float alpha;
-        float beta;
+    /// Bias.
+    float alpha;
+    float beta;
 
-        prepare_matrix(M, N, K, hA, hB, hC, alpha, beta);
+    prepare_matrix(M, N, K, hA, hB, hC, alpha, beta);
 
-        printf("M = %d, K = %d, N = %d Kernel bench:\n", M, K, N);
+    printf("M = %d, K = %d, N = %d Kernel bench:\n", M, K, N);
 
-        call_bench(M, N, K, hA, hB, hC, alpha, beta, check_result_flag, std::make_index_sequence<KERNEL_NUMS + 2>{});
+    call_bench(M, N, K, hA, hB, hC, alpha, beta, check_result_flag, std::make_index_sequence<KERNEL_NUMS + 2>{});
 
-        /// free hA, hB, hC.
-        std::free(hA);
-        std::free(hB);
-        std::free(hC);
+    /// free hA, hB, hC.
+    std::free(hA);
+    std::free(hB);
+    std::free(hC);
 
-        M *= 2;
-        N *= 2;
-        K *= 2;
-        printf("================================================================\n\n\n");
-    }
+    M *= 2;
+    N *= 2;
+    K *= 2;
+
+    printf("================================================================\n\n\n");
 
     return 0;
 }

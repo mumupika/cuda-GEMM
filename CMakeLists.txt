@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
 
+# cuda architectures.
+set(CMAKE_CUDA_ARCHITECTURES 86)
+set(CMAKE_CUDA_SEPARABLE_COMPILATION ON)
+set(CMAKE_CUDA_RESOLVE_DEVICE_SYMBOLS ON)
+
 project(gemm LANGUAGES C CXX CUDA)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
@@ -10,7 +15,7 @@ find_package(Git REQUIRED)
 find_package(CUDAToolkit REQUIRED)
 
 set(CUTLASS_ENABLE_HEADERS_ONLY ON CACHE BOOL "Enable only the header library" FORCE)
-set(CUTLASS_NVCC_ARCHS "89" CACHE STRING "The SM architectures requested.")
+set(CUTLASS_NVCC_ARCHS "86" CACHE STRING "The SM architectures requested.")
 set(CUTLASS_CUDA_USE_RESPONSE_FILE OFF FORCE)
 
 # set --options-file off.
@@ -27,7 +32,7 @@ file(MAKE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/third-party/cutlass)
 FetchContent_Declare(
     cutlass
     GIT_REPOSITORY https://github.com/NVIDIA/cutlass.git
-    GIT_TAG v4.3.5
+    GIT_TAG v4.9.0
     SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third-party/cutlass
 )
 # automatically check whether the cutlass has been populated.
@@ -43,11 +48,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # set CUDA standard.
 set(CMAKE_CUDA_STANDARD 17)
 set(CMAKE_CUDA_STANDARD_REQUIRED ON)
-
-# cuda architectures.
-set(CMAKE_CUDA_ARCHITECTURES 89)
-set(CMAKE_CUDA_SEPARABLE_COMPILATION ON)
-set(CMAKE_CUDA_RESOLVE_DEVICE_SYMBOLS ON)
 
 # get the executable file.
 add_library(
